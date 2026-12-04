@@ -299,14 +299,14 @@ namespace CachingFramework.Redis.UnitTest
             await ctx.Cache.SetObjectAsync(key, "value");
             ctx.Dispose();
             await context.Cache.RemoveAsync(key);
-            Assert.ThrowsAsync<ObjectDisposedException>(async () => await ctx.Cache.SetObjectAsync("key", "value2"));
+            await Assert.ThrowsAsync<ObjectDisposedException>(async () => await ctx.Cache.SetObjectAsync("key", "value2"));
         }
 
         [Test, TestCaseSource(typeof(Common), nameof(Common.Raw))]
         public async Task UT_CacheNull_Async(RedisContext context)
         {
             await Task.Delay(1);
-            Assert.ThrowsAsync<ArgumentException>(async () => await context.Cache.SetObjectAsync(null, "this should fail"));
+            await Assert.ThrowsAsync<ArgumentException>(async () => await context.Cache.SetObjectAsync(null, "this should fail"));
         }
 
         [Test, TestCaseSource(typeof(Common), nameof(Common.Raw))]
