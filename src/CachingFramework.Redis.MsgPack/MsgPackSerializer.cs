@@ -13,11 +13,7 @@ namespace CachingFramework.Redis.MsgPack
         public MsgPackSerializer(MessagePackSerializerOptions options = null)
         {
             if (options == null)
-            {
-                options = MessagePackSerializerOptions.Standard
-                    .WithSecurity(MessagePackSecurity.UntrustedData);
-            }
-
+                options = MessagePackSerializerOptions.Default;
             _options = options;
 
         }
@@ -50,7 +46,7 @@ namespace CachingFramework.Redis.MsgPack
                 return default;
             }
             return MessagePackSerializer.Deserialize<T>(value, _options);
-            
+
         }
     }
 }
