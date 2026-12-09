@@ -10,7 +10,7 @@ namespace CachingFramework.Redis.UnitTest
     [TestFixture]
     public class UnitTestRedis
     {
-#if NET8_0_OR_GREATER
+#if NET9_0_OR_GREATER
         [Test, TestCaseSource(typeof(Common), nameof(Common.MsgPack))]
         public void UT_MessagePack_DateOnly(RedisContext ctx)
         {

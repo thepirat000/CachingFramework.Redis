@@ -253,5 +253,10 @@ namespace CachingFramework.Redis.UnitTest
         {
             _connectionMultiplexer.AddLibraryNameSuffix(suffix);
         }
+
+        public int HashSlot(RedisChannel channel)
+        {
+            return _connectionMultiplexer.HashSlot(channel);
+        }
     }
 }
